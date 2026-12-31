@@ -1887,7 +1887,6 @@
             <div class="kv-label">Program Studi</div><div class="kv-val">${escapeHtml(initPayload.prodi)}</div>
             <div class="kv-label">Judul</div><div class="kv-val">${escapeHtml(initPayload.judul)}</div>
             <div class="kv-label">Hard Copy</div><div class="kv-val">${escapeHtml(initPayload.hardcopy)}</div>
-            ${folderUrl ? `<div class="kv-label">Folder Drive</div><div class="kv-val"><a href="${escapeHtml(folderUrl)}" target="_blank" rel="noopener">Buka Folder Berkas</a></div>` : ''}
             ${FILE_SPECS.map((s) => {
               const m = state.fileModes[s.id] || 'upload';
               const st = m === 'upload' ? (uploadedFiles[s.id] ? 'Terunggah (PDF)' : 'Tidak diunggah') : (state.driveLinks[s.id] ? 'Tautan Google Drive' : 'Tidak diisi');
