@@ -707,7 +707,7 @@
 <body>
 
   <div class="mode-banner" id="modeBanner">
-    Mode Pratinjau / Simulasi aktif — Isi <code>CONFIG.WEB_APP_URL</code> dhttps://script.google.com/macros/s/AKfycbyay3vIGm8fzMOCLsLcsELan4yPwCI7wvqUzAp_xhuWKDUatPS4MOKhNYqDvGk5ja3cZA/exec (<code>/exec</code>) untuk mengaktifkan Mode LIVE.
+    Mode Pratinjau / Simulasi aktif — Isi <code>CONFIG.WEB_APP_URL</code> dengan URL Web App Apps Script (<code>/exec</code>) untuk mengaktifkan Mode LIVE.
   </div>
 
   <header class="topbar">
@@ -1084,7 +1084,7 @@
      *  KONFIGURASI UTAMA (EDIT DI SINI)
      * ============================================================================ */
     const CONFIG = {
-      WEB_APP_URL: 'ISI_URL_WEB_APP_EXEC_DI_SINI',
+      WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbyay3vIGm8fzMOCLsLcsELan4yPwCI7wvqUzAp_xhuWKDUatPS4MOKhNYqDvGk5ja3cZA/exec',
       GOOGLE_CLIENT_ID: '',
       ALLOW_NON_UNNES_FOR_TEST: false,
       MAX_BASE64_MB: 20,
@@ -1749,7 +1749,13 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        const data = await res.json();
+        const rawText = await res.text();
+        let data;
+        try {
+          data = JSON.parse(rawText);
+        } catch (e) {
+          throw new Error('Respons server bukan JSON yang valid (HTTP ' + res.status + '). Pastikan Web App dideploy "Who has access: Anyone".');
+        }
         if (!data || !data.ok) throw new Error((data && data.error) || 'Permintaan gagal diproses server.');
         return data;
       }
@@ -1839,20 +1845,28 @@
           } else {
             setProg(15, 'Mengirim data pendaftaran...');
             const initRes = await postToGas(initPayload);
-            const token = initRes.token;
-            regId = initRes.regId || token;
+            const submissionId = initRes.submissionId || initRes.token;
+            regId = initRes.receiptNumber || initRes.regId || submissionId;
+            folderUrl = initRes.folderUrl || '';
 
             for (let i = 0; i < uploadQueue.length; i++) {
               const s = uploadQueue[i];
               const file = uploadedFiles[s.id];
               setProg(15 + Math.round(((i + 1) / (uploadQueue.length + 1)) * 70), `Mengunggah ${i + 1}/${uploadQueue.length}: ${s.title}...`);
               const base64 = await readFileBase64(file);
-              await postToGas({ action: 'uploadFile', token, slot: s.id, filename: file.name, base64 });
+              await postToGas({ action: 'uploadFile', submissionId, slot: s.id, filename: file.name, base64 });
             }
 
             setProg(92, 'Menyelesaikan pendaftaran...');
-            const finRes = await postToGas({ action: 'finalize', token, driveLinks: driveLinksPayload });
-            if (finRes.regId) regId = finRes.regId;
+            const finRes = await postToGas({
+              ...initPayload,
+              action: 'finalize',
+              submissionId,
+              driveLinks: driveLinksPayload
+            });
+            if (finRes.receiptNumber || finRes.submissionId) {
+              regId = finRes.receiptNumber || finRes.submissionId;
+            }
             if (finRes.folderUrl) folderUrl = finRes.folderUrl;
             document.getElementById('recSimBadge').style.display = 'none';
             document.getElementById('recSimNote').style.display = 'none';
