@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bebas Perpustakaan Sekolah Pascasarjana UNNES 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-dark: #0F274A;
+      --navy: #1E3A8A;
+      --navy-hover: #172E6E;
+      --navy-soft: #EEF2FF;
+      --navy-border: #C7D2FE;
+      --gold: #C89B3C;
+      --gold-dark: #9A721E;
+      --gold-soft: #FDF8EC;
+      --gold-border: #F3DFB1;
+      --bg: #F3F5FA;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --ink: #0F172A;
+      --muted: #475569;
+      --subtle: #64748B;
+      --success: #059669;
+      --success-soft: #ECFDF5;
+      --success-border: #A7F3D0;
+      --error: #DC2626;
+      --error-soft: #FEF2F2;
+      --error-border: #FECACA;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 39, 74, 0.05);
+      --shadow-md: 0 10px 28px -12px rgba(15, 39, 74, 0.12), 0 2px 6px rgba(15, 39, 74, 0.04);
+      --font-serif: 'Lora', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* ================= PREVIEW BANNER ================= */
+    .mode-banner {
+      background: var(--gold-soft);
+      border-bottom: 1px solid var(--gold-border);
+      color: var(--gold-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 7px 16px;
+      display: none;
+    }
+    .mode-banner.show { display: block; }
+
+    /* ================= TOP HEADER ================= */
+    .topbar {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(15, 39, 74, 0.15);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1E3A8A 0%, #0F274A 100%);
+      border: 1.5px solid rgba(200, 155, 60, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-kicker {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #E7C97E;
+      line-height: 1.2;
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .year-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(200, 155, 60, 0.2);
+      border: 1px solid rgba(200, 155, 60, 0.65);
+      color: #F6DF9F;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .btn-reset-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-reset-top:hover { background: rgba(220, 38, 38, 0.85); border-color: rgba(220, 38, 38, 0.9); }
+
+    /* ================= LAYOUT ================= */
+    .page-wrapper { max-width: 1180px; margin: 0 auto; padding: 26px 20px 64px; }
+    .layout-grid { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 24px; align-items: start; }
+
+    /* ================= SIDEBAR ================= */
+    .sidebar { position: sticky; top: 92px; display: flex; flex-direction: column; gap: 16px; }
+    .side-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .side-card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 12px;
+    }
+    .side-card-title svg { color: var(--gold-dark); flex-shrink: 0; }
+    .rules-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .rules-list li { display: flex; align-items: flex-start; gap: 9px; font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+    .rule-num {
+      width: 19px;
+      height: 19px;
+      border-radius: 5px;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border: 1px solid var(--gold-border);
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .timeline { list-style: none; position: relative; display: flex; flex-direction: column; gap: 11px; padding-left: 2px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: #E2E8F0;
+    }
+    .timeline li { position: relative; display: flex; align-items: flex-start; gap: 11px; font-size: 0.79rem; color: var(--muted); line-height: 1.45; }
+    .tl-badge {
+      position: relative;
+      z-index: 1;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      border: 1px solid var(--navy-border);
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+    .contact-row { display: flex; align-items: flex-start; gap: 9px; font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+    .contact-row svg { color: var(--navy); flex-shrink: 0; margin-top: 2px; }
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      border: 1.5px solid var(--success);
+      color: #047857;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn-wa:hover { background: var(--success-soft); }
+    .btn-wa-sub { display: block; text-align: center; font-size: 0.73rem; color: var(--subtle); margin-top: 6px; font-weight: 500; }
+
+    /* ================= MAIN FORM CARD ================= */
+    .main-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .form-hero {
+      background: linear-gradient(135deg, #0F274A 0%, #1E3A8A 100%);
+      color: #FFFFFF;
+      padding: 24px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    .form-hero::after {
+      content: '';
+      position: absolute;
+      right: -30px;
+      top: -30px;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 155, 60, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .form-hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+    .form-hero-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #F3D999; }
+    .autosave-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .form-hero h1 { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; line-height: 1.3; margin-bottom: 5px; }
+    .form-hero p { font-size: 0.87rem; color: rgba(255, 255, 255, 0.86); max-width: 680px; }
+
+    /* ================= STEPPER ================= */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border);
+      background: #FAFBFD;
+    }
+    .step-tab {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border: 0;
+      background: transparent;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      color: var(--subtle);
+      transition: background 0.15s ease;
+    }
+    .step-tab:disabled { cursor: not-allowed; opacity: 0.65; }
+    .step-tab:not(:disabled):hover { background: #F1F5F9; }
+    .step-tab.active { color: var(--navy-dark); background: #FFFFFF; }
+    .step-tab.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--gold); }
+    .step-tab.completed { color: var(--ink); }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #E2E8F0;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .step-tab.active .step-num { background: var(--navy); color: #FFFFFF; }
+    .step-tab.completed .step-num { background: var(--success-soft); color: var(--success); border: 1px solid var(--success-border); }
+    .step-meta { min-width: 0; }
+    .step-kicker { display: block; font-size: 0.67rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--subtle); }
+    .step-title { display: block; font-size: 0.8rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ================= FORM BODY ================= */
+    .form-body { padding: 26px 30px 30px; }
+    .step-panel { display: none; animation: fadeSlide 0.25s ease; }
+    .step-panel.active { display: block; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .panel-header { margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .panel-header h2 { font-family: var(--font-serif); font-size: 1.26rem; font-weight: 700; color: var(--navy-dark); margin-bottom: 4px; }
+    .panel-header p { font-size: 0.85rem; color: var(--muted); }
+
+    /* ================= FIELDS ================= */
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 20px; }
+    .field-full { grid-column: 1 / -1; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.85rem; font-weight: 600; color: var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .req-star { color: var(--error); margin-left: 2px; }
+    .helper { font-size: 0.76rem; color: var(--subtle); line-height: 1.4; }
+    input[type="text"], input[type="email"], input[type="url"], textarea, select {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: #FFFFFF;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    }
+    input[readonly] { background: #F1F5F9; color: var(--muted); cursor: not-allowed; }
+    textarea { resize: none; overflow: hidden; min-height: 78px; }
+    .field.invalid input, .field.invalid textarea, .field.invalid select, .field.invalid .upload-box {
+      border-color: var(--error);
+      background: #FFFAFA;
+    }
+    .error-msg { display: none; align-items: flex-start; gap: 6px; font-size: 0.77rem; font-weight: 600; color: var(--error); line-height: 1.35; }
+    .field.invalid .error-msg { display: flex; }
+
+    /* Google Sign-In Box */
+    .gsi-box {
+      border: 1px solid var(--navy-border);
+      background: var(--navy-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .gsi-box.show { display: flex; }
+    .gsi-info strong { display: block; font-size: 0.86rem; color: var(--navy-dark); }
+    .gsi-info span { font-size: 0.77rem; color: var(--muted); }
+    .gsi-user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      color: #047857;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .gsi-logout { background: transparent; border: 0; color: var(--error); font-size: 0.75rem; font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 6px; }
+
+    /* Radio Cards (Jenis Karya Tulis) */
+    .jenis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .radio-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .radio-card:hover { border-color: var(--navy); background: #FAFBFD; }
+    .radio-card input { position: absolute; opacity: 0; pointer-events: none; }
+    .radio-card.selected { border-color: var(--navy); background: var(--navy-soft); box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.12); }
+    .radio-icon { width: 38px; height: 38px; border-radius: 10px; background: #F1F5F9; color: var(--navy); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .radio-card.selected .radio-icon { background: var(--navy); color: #FFFFFF; }
+    .radio-card-content strong { display: block; font-size: 0.94rem; color: var(--ink); margin-bottom: 2px; }
+    .radio-card-content span { display: block; font-size: 0.77rem; color: var(--muted); line-height: 1.35; }
+    .radio-check { margin-left: auto; width: 20px; height: 20px; border-radius: 999px; border: 2px solid var(--border-strong); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .radio-card.selected .radio-check { border-color: var(--navy); background: var(--navy); color: #FFFFFF; }
+
+    /* Callouts */
+    .callout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: var(--navy-soft);
+      border: 1px solid var(--navy-border);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .callout-gold { background: var(--gold-soft); border-color: var(--gold-border); }
+    .callout-left { display: flex; align-items: flex-start; gap: 10px; font-size: 0.83rem; color: var(--navy-dark); font-weight: 600; line-height: 1.4; }
+    .callout-gold .callout-left { color: var(--gold-dark); }
+    .callout-left small { display: block; font-weight: 500; color: var(--muted); margin-top: 2px; }
+    .callout-gold .callout-left small { color: var(--gold-dark); font-weight: 700; word-break: break-all; }
+    .btn-sm-outline {
+      background: #FFFFFF;
+      border: 1px solid var(--navy-border);
+      color: var(--navy);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.77rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-sm-outline:hover { background: var(--navy); color: #FFFFFF; }
+    .btn-sm-gold { border-color: var(--gold-border); color: var(--gold-dark); }
+    .btn-sm-gold:hover { background: var(--gold); color: #FFFFFF; border-color: var(--gold); }
+
+    /* ================= UPLOAD SLOTS WITH TABS ================= */
+    .upload-list { display: flex; flex-direction: column; gap: 14px; }
+    .upload-card { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; background: #FFFFFF; }
+    .upload-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .upload-title { font-size: 0.9rem; font-weight: 700; color: var(--ink); }
+    .upload-desc { font-size: 0.77rem; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+    .badge-req { font-size: 0.67rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--error-soft); color: var(--error); border: 1px solid var(--error-border); flex-shrink: 0; }
+    .badge-opt { font-size: 0.67rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #F1F5F9; color: var(--muted); border: 1px solid var(--border-strong); flex-shrink: 0; }
+
+    .mode-tabs { display: inline-flex; background: #F1F5F9; padding: 3px; border-radius: 8px; margin-bottom: 10px; border: 1px solid var(--border); }
+    .mode-tab {
+      border: 0;
+      background: transparent;
+      padding: 6px 13px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-tab.active { background: #FFFFFF; color: var(--navy-dark); box-shadow: 0 1px 3px rgba(15, 39, 74, 0.1); }
+
+    .upload-box {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      text-align: center;
+      background: #FAFBFD;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .upload-box:hover, .upload-box.dragover { border-color: var(--navy); background: var(--navy-soft); }
+    .upload-prompt { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 0.82rem; color: var(--muted); }
+    .upload-prompt strong { color: var(--navy); }
+    .upload-prompt small { font-size: 0.74rem; color: var(--subtle); }
+    .file-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+    }
+    .file-preview-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .file-preview-info svg { color: var(--success); flex-shrink: 0; }
+    .file-name { font-size: 0.83rem; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340px; }
+    .file-size { font-size: 0.74rem; color: var(--muted); }
+    .file-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .btn-file-act { padding: 5px 10px; border-radius: 6px; font-size: 0.74rem; font-weight: 600; font-family: inherit; cursor: pointer; border: 1px solid var(--border-strong); background: #FFFFFF; color: var(--muted); }
+    .btn-file-act.del:hover { background: var(--error-soft); color: var(--error); border-color: var(--error-border); }
+
+    .size-alert-box {
+      margin-top: 8px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      font-size: 0.78rem;
+      color: var(--gold-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Hard Copy & Pernyataan */
+    .section-divider { margin: 24px 0 14px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .section-divider h3 { font-family: var(--font-serif); font-size: 1.02rem; font-weight: 700; color: var(--navy-dark); margin-bottom: 3px; }
+    .section-divider p { font-size: 0.79rem; color: var(--muted); }
+    .hc-list, .check-list { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+    .hc-card, .check-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+    .hc-card:hover, .check-card:hover { border-color: var(--navy); background: #FAFBFD; }
+    .hc-card.selected { border-color: var(--navy); background: var(--navy-soft); font-weight: 600; }
+    .check-card.checked { border-color: var(--success); background: var(--success-soft); }
+    .hc-card input, .check-card input { accent-color: var(--navy); width: 17px; height: 17px; margin-top: 2px; flex-shrink: 0; }
+    .check-card input { accent-color: var(--success); }
+
+    /* ================= REVIEW ================= */
+    .review-section { border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 14px; overflow: hidden; }
+    .review-head { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px; background: #F8FAFC; border-bottom: 1px solid var(--border); }
+    .review-head h3 { font-size: 0.86rem; font-weight: 700; color: var(--navy-dark); }
+    .review-body { padding: 13px 16px; }
+    .kv-grid { display: grid; grid-template-columns: 170px 1fr; gap: 7px 14px; font-size: 0.83rem; }
+    .kv-label { color: var(--subtle); font-weight: 500; }
+    .kv-val { color: var(--ink); font-weight: 600; word-break: break-word; }
+    .review-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; font-size: 0.81rem; }
+    .review-list li { padding: 7px 10px; background: #FAFBFD; border: 1px solid var(--border); border-radius: 7px; }
+    .review-list li span { display: block; font-size: 0.7rem; color: var(--subtle); font-weight: 600; }
+
+    /* ================= NAV BUTTONS ================= */
+    .form-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 0;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--navy); color: #FFFFFF; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.22); }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-hover); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary { background: #FFFFFF; color: var(--muted); border: 1.5px solid var(--border-strong); }
+    .btn-secondary:hover { background: #F1F5F9; color: var(--ink); }
+
+    /* ================= RECEIPT ================= */
+    .receipt-card { text-align: center; padding: 12px 6px 6px; }
+    .receipt-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--success-soft);
+      border: 2px solid var(--success-border);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .receipt-sim-badge {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .receipt-card h2 { font-family: var(--font-serif); font-size: 1.5rem; color: var(--navy-dark); margin-bottom: 8px; }
+    .receipt-lead { font-size: 0.89rem; color: var(--muted); max-width: 600px; margin: 0 auto 18px; }
+    .receipt-ref-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--navy-soft);
+      border: 1.5px solid var(--navy-border);
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+    }
+    .receipt-ref-box small { font-size: 0.69rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--navy); }
+    .receipt-ref-box strong { font-size: 1.25rem; font-weight: 700; color: var(--ink); letter-spacing: 0.03em; margin-top: 2px; }
+    .receipt-table { max-width: 650px; margin: 0 auto 16px; text-align: left; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 15px 18px; background: #FAFBFD; }
+    .preview-note {
+      max-width: 650px;
+      margin: 0 auto 20px;
+      text-align: left;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      font-size: 0.79rem;
+      color: var(--gold-dark);
+      line-height: 1.5;
+    }
+    .receipt-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 12px; }
+    .json-drawer { max-width: 650px; margin: 12px auto 0; text-align: left; display: none; }
+    .json-drawer.open { display: block; }
+    .json-drawer pre { background: #0F172A; color: #E2E8F0; padding: 14px; border-radius: var(--radius-md); font-size: 0.74rem; overflow-x: auto; max-height: 300px; }
+
+    /* ================= PROGRESS & RESET MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 39, 74, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: #FFFFFF; border-radius: var(--radius-lg); max-width: 440px; width: 100%; padding: 24px; box-shadow: 0 20px 40px rgba(15, 39, 74, 0.25); }
+    .modal-box h3 { font-family: var(--font-serif); font-size: 1.15rem; margin-bottom: 8px; color: var(--navy-dark); }
+    .modal-box p { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+    .prog-track { width: 100%; height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin: 12px 0; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--navy) 0%, var(--gold) 100%); transition: width 0.3s ease; }
+    .prog-err { display: none; background: var(--error-soft); border: 1px solid var(--error-border); color: var(--error); padding: 10px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; margin-top: 10px; }
+    .prog-err.show { display: block; }
+
+    /* ================= TOAST ================= */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 39, 74, 0.22);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 120;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 980px) {
+      .layout-grid { grid-template-columns: 1fr; }
+      .sidebar { position: static; order: 2; }
+      .main-card { order: 1; }
+    }
+    @media (max-width: 720px) {
+      .topbar-inner { flex-wrap: wrap; padding: 11px 15px; }
+      .stepper { grid-template-columns: repeat(2, 1fr); }
+      .field-grid, .jenis-grid, .review-list { grid-template-columns: 1fr; }
+      .kv-grid { grid-template-columns: 1fr; gap: 2px; }
+      .kv-label { margin-top: 6px; }
+      .form-hero { padding: 20px 18px; }
+      .form-body { padding: 18px 16px 22px; }
+      .file-name { max-width: 170px; }
+    }
+
+    /* ================= PRINT ================= */
+    @media print {
+      body { background: #FFFFFF; }
+      .mode-banner, .topbar, .sidebar, .stepper, .form-hero, .receipt-actions, .json-drawer, .preview-note { display: none !important; }
+      .page-wrapper { padding: 0; max-width: 100%; }
+      .layout-grid { display: block; }
+      .main-card { border: 0; box-shadow: none; }
+      .receipt-table { border: 1px solid #94A3B8; background: #FFFFFF; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mode-banner" id="modeBanner">
+    Mode Pratinjau / Simulasi aktif — Isi <code>CONFIG.WEB_APP_URL</code> dengan URL deployment Google Apps Script (<code>/exec</code>) untuk mengaktifkan Mode LIVE.
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="emblem" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M4 19.5V5.5C4 4.67 4.67 4 5.5 4H12V20H5.5C4.67 20 4 19.33 4 18.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20 19.5V5.5C20 4.67 19.33 4 18.5 4H12V20H18.5C19.33 20 20 19.33 20 18.5" stroke="#E7C97E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 4V20" stroke="#FFFFFF" stroke-width="1.8"/>
+            <path d="M7.5 8H9.5M7.5 11H9.5M14.5 8H16.5M14.5 11H16.5" stroke="#E7C97E" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-kicker">Sekolah Pascasarjana · Universitas Negeri Semarang</div>
+          <div class="brand-title">Perpustakaan SPS UNNES</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="year-badge">2027</span>
+        <button type="button" class="btn-reset-top" id="btnResetDraft">Reset Draf</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <div class="layout-grid">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="side-card">
+          <div class="side-card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Ketentuan Pengajuan
+          </div>
+          <ol class="rules-list">
+            <li><span class="rule-num">1</span><span>Tidak ada tanggungan pinjaman koleksi/denda.</span></li>
+            <li><span class="rule-num">2</span><span>Semua berkas berformat <strong>PDF</strong>.</span></li>
+            <li><span class="rule-num">3</span><span>Pengesahan bertanda tangan, bercap, dan bermaterai asli.</span></li>
+            <li><span class="rule-num">4</span><span>Nama file: <strong>NIM_Nama.pdf</strong></span></li>
+            <li><span class="rule-num">5</span><span>Gunakan email UNNES yang aktif (<strong>@students.unnes.ac.id</strong> / <strong>@mail.unnes.ac.id</strong>).</span></li>
+          </ol>
+        </div>
+
+        <div class="side-card">
+          <div class="side-card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Alur Layanan
+          </div>
+          <ul class="timeline">
+            <li><span class="tl-badge">I</span><span>Isi formulir &amp; unggah berkas.</span></li>
+            <li><span class="tl-badge">II</span><span>Verifikasi petugas (1 hari kerja), hasil dikirim ke email Anda.</span></li>
+            <li><span class="tl-badge">III</span><span>Serahkan hard copy ke Perpustakaan SPS, Kampus Bendan.</span></li>
+            <li><span class="tl-badge">IV</span><span>Surat Bebas Perpustakaan dikirim ke email terdaftar.</span></li>
+          </ul>
+        </div>
+
+        <div class="side-card">
+          <div class="side-card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Informasi &amp; Kontak
+          </div>
+          <div class="contact-info">
+            <div class="contact-row">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>
+              <span id="sidebarAlamat">Perpustakaan Sekolah Pascasarjana UNNES, Kampus Bendan</span>
+            </div>
+            <div class="contact-row">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span id="sidebarJam">Senin - Jumat, pukul 09.00 - 14.00 WIB</span>
+            </div>
+          </div>
+          <a id="sidebarWaLink" href="https://wa.me/6285540452704" target="_blank" rel="noopener" class="btn-wa">
+            Ask A Librarian (WhatsApp)
+          </a>
+          <span class="btn-wa-sub" id="sidebarWaLabel">+62 855-4045-2704 (Ask A Librarian)</span>
+        </div>
+      </aside>
+
+      <!-- MAIN FORM -->
+      <main class="main-card" id="formCard">
+        <div class="form-hero">
+          <div class="form-hero-top">
+            <span class="form-hero-kicker">Sekolah Pascasarjana · Universitas Negeri Semarang</span>
+            <span class="autosave-pill" id="autosavePill">Draf tersimpan otomatis</span>
+          </div>
+          <h1 id="heroTitle">Bebas Perpustakaan Sekolah Pascasarjana UNNES 2027</h1>
+          <p>Formulir pengajuan Surat Keterangan Bebas Perpustakaan bagi mahasiswa S2 dan S3 Sekolah Pascasarjana Universitas Negeri Semarang.</p>
+        </div>
+
+        <nav class="stepper" aria-label="Tahapan formulir">
+          <button type="button" class="step-tab active" data-step="1">
+            <span class="step-num">1</span>
+            <span class="step-meta"><span class="step-kicker">Langkah 1</span><span class="step-title">Data Mahasiswa</span></span>
+          </button>
+          <button type="button" class="step-tab" data-step="2" disabled>
+            <span class="step-num">2</span>
+            <span class="step-meta"><span class="step-kicker">Langkah 2</span><span class="step-title">Halaman Pengesahan</span></span>
+          </button>
+          <button type="button" class="step-tab" data-step="3" disabled>
+            <span class="step-num">3</span>
+            <span class="step-meta"><span class="step-kicker">Langkah 3</span><span class="step-title">Unggah Berkas</span></span>
+          </button>
+          <button type="button" class="step-tab" data-step="4" disabled>
+            <span class="step-num">4</span>
+            <span class="step-meta"><span class="step-kicker">Langkah 4</span><span class="step-title">Konfirmasi &amp; Kirim</span></span>
+          </button>
+        </nav>
+
+        <div class="form-body">
+          <form id="bpForm" novalidate>
+
+            <!-- STEP 1 -->
+            <section class="step-panel active" id="panel-1">
+              <div class="panel-header">
+                <h2>Data Mahasiswa</h2>
+                <p>Lengkapi identitas akademik Anda sesuai data resmi UNNES.</p>
+              </div>
+
+              <div class="gsi-box" id="gsiBox">
+                <div class="gsi-info">
+                  <strong>Masuk dengan Akun Google UNNES</strong>
+                  <span>Verifikasi kepemilikan email sebelum mengisi formulir.</span>
+                </div>
+                <div id="gsiButtonContainer"></div>
+              </div>
+
+              <div class="field-grid">
+                <div class="field field-full" id="wrap-email">
+                  <label for="email"><span>Email UNNES <span class="req-star">*</span></span></label>
+                  <input type="email" id="email" placeholder="nama@students.unnes.ac.id" autocomplete="email" />
+                  <span class="helper" id="emailHelper">Wajib menggunakan @students.unnes.ac.id atau @mail.unnes.ac.id.</span>
+                  <span class="error-msg" id="err-email"></span>
+                </div>
+
+                <div class="field field-full" id="wrap-nama">
+                  <label for="nama"><span>Nama Lengkap <span class="req-star">*</span></span></label>
+                  <input type="text" id="nama" placeholder="Contoh: Dr. Maria Ayu Puspita, M.Pd." autocomplete="name" />
+                  <span class="helper">Lengkap dengan gelar akademik.</span>
+                  <span class="error-msg" id="err-nama"></span>
+                </div>
+
+                <div class="field" id="wrap-wa">
+                  <label for="wa"><span>Nomor WhatsApp <span class="req-star">*</span></span></label>
+                  <input type="text" id="wa" inputmode="tel" placeholder="Contoh: 081234567890" />
+                  <span class="helper">Contoh: 081234567890</span>
+                  <span class="error-msg" id="err-wa"></span>
+                </div>
+
+                <div class="field" id="wrap-nim">
+                  <label for="nim"><span>NIM (Nomor Induk Mahasiswa) <span class="req-star">*</span></span></label>
+                  <input type="text" id="nim" inputmode="numeric" placeholder="Contoh: 2599010001" />
+                  <span class="helper">Hanya angka (8–15 digit).</span>
+                  <span class="error-msg" id="err-nim"></span>
+                </div>
+
+                <div class="field field-full" id="wrap-prodi">
+                  <label for="prodiSelect"><span>Program Studi <span class="req-star">*</span></span></label>
+                  <select id="prodiSelect"></select>
+                  <input type="text" id="prodiManual" placeholder="Ketik nama program studi (contoh: S2 Pendidikan Bahasa Inggris)" style="display:none; margin-top:6px;" />
+                  <span class="helper">Pilih dari daftar. Memilih S3 otomatis menandai Disertasi, S2 menandai Tesis.</span>
+                  <span class="error-msg" id="err-prodi"></span>
+                </div>
+
+                <div class="field field-full" id="wrap-judul">
+                  <label for="judul"><span>Judul Tesis/Disertasi <span class="req-star">*</span></span></label>
+                  <textarea id="judul" rows="2" placeholder="Tuliskan judul lengkap sesuai halaman pengesahan..."></textarea>
+                  <span class="error-msg" id="err-judul"></span>
+                </div>
+
+                <div class="field field-full" id="wrap-jenis">
+                  <label><span>Jenis Karya Tulis <span class="req-star">*</span></span></label>
+                  <div class="jenis-grid">
+                    <label class="radio-card" id="card-tesis">
+                      <input type="radio" name="jenis" value="Tesis" />
+                      <div class="radio-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                      </div>
+                      <div class="radio-card-content">
+                        <strong>Tesis</strong>
+                        <span>5 penandatangan pengesahan</span>
+                      </div>
+                      <div class="radio-check" aria-hidden="true">✓</div>
+                    </label>
+
+                    <label class="radio-card" id="card-disertasi">
+                      <input type="radio" name="jenis" value="Disertasi" />
+                      <div class="radio-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                      </div>
+                      <div class="radio-card-content">
+                        <strong>Disertasi</strong>
+                        <span>8 penandatangan pengesahan</span>
+                      </div>
+                      <div class="radio-check" aria-hidden="true">✓</div>
+                    </label>
+                  </div>
+                  <span class="error-msg" id="err-jenis"></span>
+                </div>
+              </div>
+
+              <div class="form-nav">
+                <span class="helper">Tanda <strong style="color:var(--error);">*</strong> wajib diisi</span>
+                <button type="button" class="btn btn-primary" data-next="2">Lanjut ke Pengesahan →</button>
+              </div>
+            </section>
+
+            <!-- STEP 2 -->
+            <section class="step-panel" id="panel-2">
+              <div class="panel-header">
+                <h2 id="pengesahanHeading">Halaman Pengesahan</h2>
+                <p>Tuliskan nama lengkap beserta gelar sesuai halaman pengesahan.</p>
+              </div>
+
+              <div class="callout">
+                <div class="callout-left">
+                  <div>
+                    <span id="branchLabel">Cabang aktif: Tesis (5 penandatangan)</span>
+                    <small>Data Tesis dan Disertasi disimpan terpisah di draf Anda.</small>
+                  </div>
+                </div>
+                <button type="button" class="btn-sm-outline" data-prev="1">Ubah Jenis</button>
+              </div>
+
+              <div class="field-grid" id="pengesahanFields"></div>
+
+              <div class="form-nav">
+                <button type="button" class="btn btn-secondary" data-prev="1">← Kembali</button>
+                <button type="button" class="btn btn-primary" data-next="3">Lanjut ke Unggah Berkas →</button>
+              </div>
+            </section>
+
+            <!-- STEP 3 -->
+            <section class="step-panel" id="panel-3">
+              <div class="panel-header">
+                <h2>Unggah Berkas &amp; Penyerahan Hard Copy</h2>
+                <p>Pilih metode <strong>Unggah PDF</strong> (maks. 20 MB per file) atau <strong>Link Google Drive</strong> (wajib untuk file &gt; 20 MB hingga 100 MB).</p>
+              </div>
+
+              <div class="callout callout-gold" id="filenameHintBox" style="display:none;">
+                <div class="callout-left">
+                  <div>
+                    <span>Saran penamaan file Anda:</span>
+                    <small id="filenameHintText"></small>
+                  </div>
+                </div>
+                <button type="button" class="btn-sm-outline btn-sm-gold" id="btnCopyFilename">Salin Format</button>
+              </div>
+
+              <div class="upload-list" id="uploadList"></div>
+
+              <div class="section-divider field" id="wrap-hardcopy">
+                <h3>Penyerahan Hard Copy <span class="req-star">*</span></h3>
+                <p id="hcHelper">Senin - Jumat, pukul 09.00 - 14.00 WIB · Perpustakaan Sekolah Pascasarjana UNNES, Kampus Bendan</p>
+                <div class="hc-list" id="hcList">
+                  <label class="hc-card"><input type="radio" name="hardcopy" value="Sudah diserahkan ke Perpustakaan SPS" /><span>Sudah diserahkan ke Perpustakaan SPS</span></label>
+                  <label class="hc-card"><input type="radio" name="hardcopy" value="Akan diserahkan langsung ke Perpustakaan SPS" /><span>Akan diserahkan langsung ke Perpustakaan SPS</span></label>
+                  <label class="hc-card"><input type="radio" name="hardcopy" value="Akan dikirim via pos/jasa pengiriman" /><span>Akan dikirim via pos/jasa pengiriman</span></label>
+                </div>
+                <span class="error-msg" id="err-hardcopy"></span>
+              </div>
+
+              <div class="form-nav">
+                <button type="button" class="btn btn-secondary" data-prev="2">← Kembali</button>
+                <button type="button" class="btn btn-primary" data-next="4">Lanjut ke Konfirmasi →</button>
+              </div>
+            </section>
+
+            <!-- STEP 4 -->
+            <section class="step-panel" id="panel-4">
+              <div class="panel-header">
+                <h2>Tinjau, Pernyataan &amp; Kirim</h2>
+                <p>Periksa kembali seluruh data dan berkas Anda sebelum mengirim pendaftaran.</p>
+              </div>
+
+              <div id="reviewContainer"></div>
+
+              <div class="section-divider field" id="wrap-pernyataan">
+                <h3>Pernyataan <span class="req-star">*</span></h3>
+                <p>Wajib centang kedua pernyataan di bawah ini.</p>
+                <div class="check-list">
+                  <label class="check-card" id="chk-wrap-1">
+                    <input type="checkbox" id="chk1" />
+                    <span>Saya tidak memiliki tanggungan pinjaman koleksi atau denda</span>
+                  </label>
+                  <label class="check-card" id="chk-wrap-2">
+                    <input type="checkbox" id="chk2" />
+                    <span>Saya telah mengisi formulir ini dengan data yang benar dan dapat dipertanggungjawabkan</span>
+                  </label>
+                </div>
+                <span class="error-msg" id="err-pernyataan"></span>
+              </div>
+
+              <div class="form-nav">
+                <button type="button" class="btn btn-secondary" data-prev="3">← Kembali</button>
+                <button type="submit" class="btn btn-primary" id="btnSubmit">Kirim Pendaftaran</button>
+              </div>
+            </section>
+
+            <!-- RECEIPT -->
+            <section class="step-panel" id="panel-done">
+              <div class="receipt-card">
+                <div class="receipt-icon" aria-hidden="true">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="receipt-sim-badge" id="recSimBadge" style="display:none;">SIMULASI PRATINJAU</div>
+                <h2>Pendaftaran Berhasil Diterima</h2>
+                <p class="receipt-lead">
+                  Terima kasih, pendaftaran Anda sudah kami terima. Hasil verifikasi dikirim ke email Anda dalam 1 hari kerja (cek juga folder spam). Jangan lupa menyerahkan hard copy ke Perpustakaan Sekolah Pascasarjana UNNES, Kampus Bendan (Senin - Jumat, pukul 09.00 - 14.00 WIB).
+                </p>
+
+                <div class="receipt-ref-box">
+                  <small>Kode Registrasi</small>
+                  <strong id="recRefId">BP-2027-0000</strong>
+                </div>
+
+                <div class="receipt-table">
+                  <div class="kv-grid" id="recDetails"></div>
+                </div>
+
+                <div class="preview-note" id="recSimNote" style="display:none;">
+                  <strong>Catatan Simulasi:</strong> URL Apps Script belum dipasang di <code>CONFIG.WEB_APP_URL</code>, sehingga pengiriman ini hanya simulasi lokal dan tidak mengirim data/email ke server.
+                </div>
+
+                <div class="receipt-actions">
+                  <button type="button" class="btn btn-secondary" id="btnCopyReg">Salin Kode Registrasi</button>
+                  <button type="button" class="btn btn-primary" id="btnPrint">Cetak Tanda Terima</button>
+                  <button type="button" class="btn btn-secondary" id="btnToggleJson" style="display:none;">Lihat JSON Payload</button>
+                  <button type="button" class="btn btn-secondary" id="btnNewForm">Kirim Pendaftaran Baru</button>
+                </div>
+
+                <div class="json-drawer" id="jsonDrawer">
+                  <pre id="jsonOutput"></pre>
+                </div>
+              </div>
+            </section>
+
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Progress Modal -->
+  <div class="modal-backdrop" id="progModal" role="dialog" aria-modal="true" aria-labelledby="progTitle">
+    <div class="modal-box">
+      <h3 id="progTitle">Mengirim Pendaftaran...</h3>
+      <p id="progStatus">Menyiapkan data pendaftaran...</p>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <div class="prog-err" id="progErr"></div>
+      <div class="modal-actions" id="progActions" style="display:none;">
+        <button type="button" class="btn btn-secondary" id="btnCloseProg">Coba Ulang / Periksa Berkas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Modal -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="modal-box">
+      <h3 id="resetTitle">Reset Seluruh Draf?</h3>
+      <p>Semua isian teks, pilihan penandatangan, tautan, dan berkas yang dipilih akan dihapus.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="btnCancelReset">Batal</button>
+        <button type="button" class="btn btn-primary" id="btnConfirmReset" style="background:var(--error);">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ============================================================================
+     *  KONFIGURASI UTAMA (EDIT DI SINI)
+     * ============================================================================ */
+    const CONFIG = {
+      WEB_APP_URL: 'ISI_URL_WEB_APP_EXEC_DI_SINI',
+      GOOGLE_CLIENT_ID: '',
+      ALLOW_NON_UNNES_FOR_TEST: false,
+      MAX_BASE64_MB: 20,
+      JUDUL: 'Bebas Perpustakaan Sekolah Pascasarjana UNNES 2027',
+      ALAMAT: 'Perpustakaan Sekolah Pascasarjana UNNES, Kampus Bendan',
+      JAM_LAYANAN: 'Senin - Jumat, pukul 09.00 - 14.00 WIB',
+      WA_LABEL: '+62 855-4045-2704 (Ask A Librarian)',
+      WA_NUMBER: '6285540452704',
+      PRODI_LIST: [
+        'S3 Manajemen Pendidikan',
+        'S2 Manajemen Pendidikan',
+        'S3 Pendidikan Dasar',
+        'S2 Pendidikan Dasar',
+        'S3 Pendidikan Vokasi',
+        'S2 Pendidikan Kejuruan',
+        'S2 Penelitian dan Evaluasi Pendidikan'
+      ]
+    };
+
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'bp_sps_unnes_2027_draft_v1';
+      const IS_LIVE = /^https:\/\/script\.google\.com\//i.test(String(CONFIG.WEB_APP_URL || '').trim());
+
+      const ROLES_TESIS = [
+        'Ketua Penguji',
+        'Sekretaris Penguji',
+        'Penguji I',
+        'Penguji II / Pembimbing II',
+        'Penguji III / Pembimbing I'
+      ];
+
+      const ROLES_DISERTASI = [
+        'Ketua Penguji',
+        'Sekretaris Penguji',
+        'Promotor',
+        'Kopromotor',
+        'Anggota Promotor',
+        'Penguji I',
+        'Penguji II',
+        'Penguji III'
+      ];
+
+      const FILE_SPECS = [
+        {
+          id: 'cover',
+          title: '1. Cover s.d. Daftar Isi',
+          required: true,
+          maxUploadMB: 10,
+          maxDriveMB: 10,
+          desc: 'Wajib ada cap pengesahan dan materai asli.'
+        },
+        {
+          id: 'lengkap',
+          title: '2. Tesis/Disertasi Lengkap',
+          required: true,
+          maxUploadMB: CONFIG.MAX_BASE64_MB,
+          maxDriveMB: 100,
+          desc: 'Wajib ada cap pengesahan dan materai asli. Bila ukuran > 20 MB, gunakan tab Link Google Drive dan pastikan akses diset "Siapa saja yang memiliki link".'
+        },
+        {
+          id: 'artikel',
+          title: '3. Artikel Terpublikasi / LOA + Artikel Final',
+          required: true,
+          maxUploadMB: 10,
+          maxDriveMB: 10,
+          desc: 'Jika belum terbit: LOA dan artikel yang sudah di-layout final dijadikan satu file, LOA di halaman pertama.'
+        },
+        {
+          id: 'lain',
+          title: '4. Karya Lain (HKI, buku, dll.)',
+          required: false,
+          maxUploadMB: 10,
+          maxDriveMB: 10,
+          desc: 'Opsional. Gabungkan menjadi satu file bila lebih dari satu.'
+        }
+      ];
+
+      function defaultState() {
+        return {
+          currentStep: 1,
+          maxStepReached: 1,
+          email: '',
+          nama: '',
+          wa: '',
+          nim: '',
+          prodiSelect: '',
+          prodiManual: '',
+          judul: '',
+          jenis: '',
+          tesis: ROLES_TESIS.reduce((a, r) => ({ ...a, [r]: '' }), {}),
+          disertasi: ROLES_DISERTASI.reduce((a, r) => ({ ...a, [r]: '' }), {}),
+          fileModes: { cover: 'upload', lengkap: 'upload', artikel: 'upload', lain: 'upload' },
+          driveLinks: { cover: '', lengkap: '', artikel: '', lain: '' },
+          hardcopy: '',
+          chk1: false,
+          chk2: false
+        };
+      }
+
+      let state = loadState();
+      const uploadedFiles = { cover: null, lengkap: null, artikel: null, lain: null };
+      let idToken = '';
+      let isSubmitting = false;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const p = JSON.parse(raw);
+          const b = defaultState();
+          return {
+            ...b,
+            ...p,
+            tesis: { ...b.tesis, ...(p.tesis || {}) },
+            disertasi: { ...b.disertasi, ...(p.disertasi || {}) },
+            fileModes: { ...b.fileModes, ...(p.fileModes || {}) },
+            driveLinks: { ...b.driveLinks, ...(p.driveLinks || {}) }
+          };
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str).replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+      }
+
+      function formatMB(bytes) {
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      function getProdiValue() {
+        return state.prodiSelect === '__OTHER__' ? state.prodiManual.trim() : state.prodiSelect.trim();
+      }
+
+      function copyText(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+
+      /* ================= INIT CONFIG UI ================= */
+      document.title = CONFIG.JUDUL;
+      document.getElementById('heroTitle').textContent = CONFIG.JUDUL;
+      document.getElementById('sidebarAlamat').textContent = CONFIG.ALAMAT;
+      document.getElementById('sidebarJam').textContent = CONFIG.JAM_LAYANAN;
+      document.getElementById('sidebarWaLabel').textContent = CONFIG.WA_LABEL;
+      document.getElementById('sidebarWaLink').href = 'https://wa.me/' + CONFIG.WA_NUMBER;
+      document.getElementById('hcHelper').textContent = `${CONFIG.JAM_LAYANAN} · ${CONFIG.ALAMAT}`;
+      if (!IS_LIVE) document.getElementById('modeBanner').classList.add('show');
+      if (CONFIG.ALLOW_NON_UNNES_FOR_TEST) {
+        document.getElementById('emailHelper').textContent = 'Mode uji coba: semua domain email diizinkan.';
+      }
+
+      const prodiSel = document.getElementById('prodiSelect');
+      prodiSel.innerHTML = '<option value="">— Pilih Program Studi —</option>' +
+        CONFIG.PRODI_LIST.map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('') +
+        '<option value="__OTHER__">Lainnya (ketik manual)</option>';
+
+      /* ================= GOOGLE SIGN-IN (OPTIONAL) ================= */
+      if (CONFIG.GOOGLE_CLIENT_ID) {
+        const gsiBox = document.getElementById('gsiBox');
+        gsiBox.classList.add('show');
+        const sc = document.createElement('script');
+        sc.src = 'https://accounts.google.com/gsi/client';
+        sc.async = true;
+        sc.defer = true;
+        sc.onload = () => {
+          if (!window.google || !google.accounts || !google.accounts.id) return;
+          google.accounts.id.initialize({
+            client_id: CONFIG.GOOGLE_CLIENT_ID,
+            callback: (res) => {
+              try {
+                const payload = JSON.parse(atob(res.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+                const em = String(payload.email || '').toLowerCase();
+                if (!CONFIG.ALLOW_NON_UNNES_FOR_TEST && !/@(students\.unnes\.ac\.id|mail\.unnes\.ac\.id)$/i.test(em)) {
+                  showToast('Gunakan akun Google UNNES (@students.unnes.ac.id / @mail.unnes.ac.id).');
+                  return;
+                }
+                idToken = res.credential;
+                state.email = em;
+                document.getElementById('email').value = em;
+                document.getElementById('email').readOnly = true;
+                clearFieldError('email');
+                saveState();
+                document.getElementById('gsiButtonContainer').innerHTML =
+                  `<span class="gsi-user-pill">Terverifikasi: ${escapeHtml(em)} <button type="button" class="gsi-logout" id="btnGsiLogout">Ganti</button></span>`;
+                document.getElementById('btnGsiLogout').addEventListener('click', () => {
+                  idToken = '';
+                  document.getElementById('email').readOnly = false;
+                  google.accounts.id.renderButton(document.getElementById('gsiButtonContainer'), { theme: 'outline', size: 'medium' });
+                });
+              } catch (e) {
+                showToast('Gagal membaca token Google Sign-In.');
+              }
+            }
+          });
+          google.accounts.id.renderButton(document.getElementById('gsiButtonContainer'), { theme: 'outline', size: 'medium' });
+        };
+        document.head.appendChild(sc);
+      }
+
+      /* ================= AUTO-GROW TEXTAREA ================= */
+      const judulEl = document.getElementById('judul');
+      function autoGrow(el) {
+        el.style.height = 'auto';
+        el.style.height = Math.max(78, el.scrollHeight) + 'px';
+      }
+
+      /* ================= HYDRATE ================= */
+      function hydrate() {
+        document.getElementById('email').value = state.email;
+        document.getElementById('nama').value = state.nama;
+        document.getElementById('wa').value = state.wa;
+        document.getElementById('nim').value = state.nim;
+        prodiSel.value = state.prodiSelect;
+        document.getElementById('prodiManual').value = state.prodiManual;
+        document.getElementById('prodiManual').style.display = state.prodiSelect === '__OTHER__' ? 'block' : 'none';
+        judulEl.value = state.judul;
+        autoGrow(judulEl);
+
+        document.querySelectorAll('input[name="jenis"]').forEach((r) => { r.checked = r.value === state.jenis; });
+        syncJenisCards();
+
+        document.querySelectorAll('input[name="hardcopy"]').forEach((r) => {
+          r.checked = r.value === state.hardcopy;
+          r.closest('.hc-card').classList.toggle('selected', r.checked);
+        });
+
+        document.getElementById('chk1').checked = !!state.chk1;
+        document.getElementById('chk2').checked = !!state.chk2;
+        document.getElementById('chk-wrap-1').classList.toggle('checked', !!state.chk1);
+        document.getElementById('chk-wrap-2').classList.toggle('checked', !!state.chk2);
+
+        renderPengesahan();
+        renderUploadList();
+        updateFilenameHint();
+      }
+
+      function syncJenisCards() {
+        document.getElementById('card-tesis').classList.toggle('selected', state.jenis === 'Tesis');
+        document.getElementById('card-disertasi').classList.toggle('selected', state.jenis === 'Disertasi');
+      }
+
+      /* ================= ERRORS ================= */
+      function setFieldError(key, msg) {
+        const w = document.getElementById(`wrap-${key}`);
+        const e = document.getElementById(`err-${key}`);
+        if (w) w.classList.add('invalid');
+        if (e) e.textContent = msg;
+      }
+      function clearFieldError(key) {
+        const w = document.getElementById(`wrap-${key}`);
+        const e = document.getElementById(`err-${key}`);
+        if (w) w.classList.remove('invalid');
+        if (e) e.textContent = '';
+      }
+      function scrollToError(panelId) {
+        const first = document.querySelector(`#${panelId} .invalid`);
+        if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      /* ================= STEP 2: PENGESAHAN ================= */
+      function renderPengesahan() {
+        const isDis = state.jenis === 'Disertasi';
+        const roles = isDis ? ROLES_DISERTASI : ROLES_TESIS;
+        const store = isDis ? state.disertasi : state.tesis;
+        const label = isDis ? 'Disertasi' : 'Tesis';
+
+        document.getElementById('pengesahanHeading').textContent = `Halaman Pengesahan — ${label}`;
+        document.getElementById('branchLabel').textContent = `Cabang aktif: ${label} (${roles.length} penandatangan)`;
+
+        const box = document.getElementById('pengesahanFields');
+        box.innerHTML = roles.map((role, i) => `
+          <div class="field ${roles.length === 5 && i === 4 ? 'field-full' : ''}" id="wrap-peng-${i}">
+            <label for="peng-${i}"><span>${i + 1}. ${escapeHtml(role)} <span class="req-star">*</span></span></label>
+            <input type="text" id="peng-${i}" data-role="${escapeHtml(role)}" value="${escapeHtml(store[role] || '')}" placeholder="Nama lengkap dan gelar" />
+            <span class="error-msg" id="err-peng-${i}"></span>
+          </div>
+        `).join('');
+
+        box.querySelectorAll('input').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            if (state.jenis === 'Disertasi') state.disertasi[inp.dataset.role] = inp.value;
+            else state.tesis[inp.dataset.role] = inp.value;
+            clearFieldError(inp.id);
+            saveState();
+          });
+        });
+      }
+
+      /* ================= STEP 3: UPLOAD LIST ================= */
+      function updateFilenameHint() {
+        const box = document.getElementById('filenameHintBox');
+        const txt = document.getElementById('filenameHintText');
+        const nim = state.nim.trim();
+        const nama = state.nama.replace(/[<>:"/\\|?*]+/g, '').replace(/\s+/g, ' ').trim();
+        if (nim && nama) {
+          box.style.display = 'flex';
+          txt.textContent = `${nim}_${nama}.pdf`;
+        } else {
+          box.style.display = 'none';
+        }
+      }
+
+      document.getElementById('btnCopyFilename').addEventListener('click', () => {
+        const t = document.getElementById('filenameHintText').textContent;
+        if (t) { copyText(t); showToast('Format nama file disalin!'); }
+      });
+
+      function renderUploadList(oversizeSlot) {
+        const list = document.getElementById('uploadList');
+        list.innerHTML = FILE_SPECS.map((s) => {
+          const mode = state.fileModes[s.id] || 'upload';
+          const file = uploadedFiles[s.id];
+          const linkVal = state.driveLinks[s.id] || '';
+          return `
+            <div class="upload-card field" id="wrap-file-${s.id}">
+              <div class="upload-head">
+                <div>
+                  <div class="upload-title">${escapeHtml(s.title)}</div>
+                  <div class="upload-desc">${escapeHtml(s.desc)}</div>
+                </div>
+                <span class="${s.required ? 'badge-req' : 'badge-opt'}">${s.required ? 'WAJIB' : 'OPSIONAL'}</span>
+              </div>
+
+              <div class="mode-tabs" role="tablist">
+                <button type="button" class="mode-tab ${mode === 'upload' ? 'active' : ''}" data-mode="${s.id}:upload">Unggah PDF</button>
+                <button type="button" class="mode-tab ${mode === 'link' ? 'active' : ''}" data-mode="${s.id}:link">Link Google Drive</button>
+              </div>
+
+              ${mode === 'upload' ? `
+                ${file ? `
+                  <div class="file-preview">
+                    <div class="file-preview-info">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                      <div style="min-width:0;">
+                        <div class="file-name" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</div>
+                        <div class="file-size">${formatMB(file.size)} · PDF</div>
+                      </div>
+                    </div>
+                    <div class="file-actions">
+                      <button type="button" class="btn-file-act" data-pick="${s.id}">Ganti</button>
+                      <button type="button" class="btn-file-act del" data-del="${s.id}">Hapus</button>
+                    </div>
+                  </div>
+                ` : `
+                  <div class="upload-box" data-drop="${s.id}" role="button" tabindex="0">
+                    <div class="upload-prompt">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                      <span><strong>Klik untuk memilih PDF</strong> atau seret &amp; lepas ke sini</span>
+                      <small>Maks. ${s.maxUploadMB} MB untuk unggah langsung</small>
+                    </div>
+                  </div>
+                `}
+                ${oversizeSlot === s.id ? `
+                  <div class="size-alert-box">
+                    <span>File melebihi batas unggah langsung ${s.maxUploadMB} MB. Gunakan tab Link Google Drive.</span>
+                    <button type="button" class="btn-sm-outline btn-sm-gold" data-switch-link="${s.id}">Beralih ke Link Google Drive</button>
+                  </div>
+                ` : ''}
+                <input type="file" id="inp-file-${s.id}" accept=".pdf,application/pdf" style="display:none;" />
+              ` : `
+                <input type="url" id="inp-link-${s.id}" value="${escapeHtml(linkVal)}" placeholder="https://drive.google.com/file/d/.../view" />
+                <span class="helper" style="margin-top:4px;">Pastikan akses diset <strong>"Siapa saja yang memiliki link" (Viewer)</strong> atau berbagi ke <strong>perpus.pasca@mail.unnes.ac.id</strong>.</span>
+              `}
+              <span class="error-msg" id="err-file-${s.id}"></span>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('[data-mode]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const [id, m] = btn.dataset.mode.split(':');
+            state.fileModes[id] = m;
+            clearFieldError(`file-${id}`);
+            saveState();
+            renderUploadList();
+          });
+        });
+
+        list.querySelectorAll('[data-switch-link]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.switchLink;
+            state.fileModes[id] = 'link';
+            clearFieldError(`file-${id}`);
+            saveState();
+            renderUploadList();
+          });
+        });
+
+        FILE_SPECS.forEach((s) => {
+          const inpFile = document.getElementById(`inp-file-${s.id}`);
+          const drop = list.querySelector(`[data-drop="${s.id}"]`);
+          const pick = list.querySelector(`[data-pick="${s.id}"]`);
+          const del = list.querySelector(`[data-del="${s.id}"]`);
+          const inpLink = document.getElementById(`inp-link-${s.id}`);
+
+          if (drop && inpFile) {
+            drop.addEventListener('click', () => inpFile.click());
+            drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inpFile.click(); } });
+            drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('dragover'); });
+            drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
+            drop.addEventListener('drop', (e) => {
+              e.preventDefault();
+              drop.classList.remove('dragover');
+              if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFilePick(s, e.dataTransfer.files[0]);
+            });
+          }
+          if (pick && inpFile) pick.addEventListener('click', () => inpFile.click());
+          if (del) del.addEventListener('click', () => { uploadedFiles[s.id] = null; renderUploadList(); });
+          if (inpFile) inpFile.addEventListener('change', () => { if (inpFile.files[0]) handleFilePick(s, inpFile.files[0]); });
+          if (inpLink) inpLink.addEventListener('input', () => {
+            state.driveLinks[s.id] = inpLink.value.trim();
+            clearFieldError(`file-${s.id}`);
+            saveState();
+          });
+        });
+      }
+
+      function handleFilePick(spec, file) {
+        if (!(file.type === 'application/pdf' || /\.pdf$/i.test(file.name))) {
+          setFieldError(`file-${spec.id}`, 'Berkas harus berformat PDF (.pdf).');
+          return;
+        }
+        const mb = file.size / (1024 * 1024);
+        if (mb > spec.maxUploadMB) {
+          if (spec.id === 'lengkap' && mb <= spec.maxDriveMB) {
+            renderUploadList(spec.id);
+          } else {
+            setFieldError(`file-${spec.id}`, `Ukuran file (${mb.toFixed(2)} MB) melebihi batas maksimal ${spec.maxUploadMB} MB.`);
+          }
+          return;
+        }
+        uploadedFiles[spec.id] = file;
+        renderUploadList();
+        showToast(`Berkas dipilih: ${file.name}`);
+      }
+
+      /* ================= VALIDATION ================= */
+      function validateStep1() {
+        let ok = true;
+        const em = state.email.trim();
+        if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+          setFieldError('email', 'Format email tidak valid.'); ok = false;
+        } else if (!CONFIG.ALLOW_NON_UNNES_FOR_TEST && !/@(students\.unnes\.ac\.id|mail\.unnes\.ac\.id)$/i.test(em)) {
+          setFieldError('email', 'Wajib menggunakan @students.unnes.ac.id atau @mail.unnes.ac.id.'); ok = false;
+        } else clearFieldError('email');
+
+        if (!state.nama.trim()) { setFieldError('nama', 'Nama lengkap wajib diisi.'); ok = false; } else clearFieldError('nama');
+        if (!/^(\+62|62|0)8[0-9]{7,12}$/.test(state.wa.trim())) { setFieldError('wa', 'Format WhatsApp tidak valid. Contoh: 081234567890'); ok = false; } else clearFieldError('wa');
+        if (!/^[0-9]{8,15}$/.test(state.nim.trim())) { setFieldError('nim', 'NIM hanya berisi angka (8–15 digit).'); ok = false; } else clearFieldError('nim');
+        if (!getProdiValue()) { setFieldError('prodi', 'Program studi wajib dipilih atau diisi.'); ok = false; } else clearFieldError('prodi');
+        if (!state.judul.trim()) { setFieldError('judul', 'Judul tesis/disertasi wajib diisi.'); ok = false; } else clearFieldError('judul');
+        if (!state.jenis) { setFieldError('jenis', 'Pilih Tesis atau Disertasi.'); ok = false; } else clearFieldError('jenis');
+
+        if (!ok) scrollToError('panel-1');
+        return ok;
+      }
+
+      function validateStep2() {
+        let ok = true;
+        const roles = state.jenis === 'Disertasi' ? ROLES_DISERTASI : ROLES_TESIS;
+        const store = state.jenis === 'Disertasi' ? state.disertasi : state.tesis;
+        roles.forEach((r, i) => {
+          if (!(store[r] || '').trim()) { setFieldError(`peng-${i}`, `${r} wajib diisi.`); ok = false; }
+          else clearFieldError(`peng-${i}`);
+        });
+        if (!ok) scrollToError('panel-2');
+        return ok;
+      }
+
+      function validateStep3() {
+        let ok = true;
+        const driveRegex = /^https:\/\/(drive|docs)\.google\.com\/.+/i;
+        FILE_SPECS.forEach((s) => {
+          const mode = state.fileModes[s.id] || 'upload';
+          if (mode === 'upload') {
+            if (s.required && !uploadedFiles[s.id]) {
+              setFieldError(`file-${s.id}`, `Berkas "${s.title}" wajib diunggah.`); ok = false;
+            } else clearFieldError(`file-${s.id}`);
+          } else {
+            const url = (state.driveLinks[s.id] || '').trim();
+            if (s.required && !url) {
+              setFieldError(`file-${s.id}`, `Tautan Google Drive untuk "${s.title}" wajib diisi.`); ok = false;
+            } else if (url && !driveRegex.test(url)) {
+              setFieldError(`file-${s.id}`, 'Tautan harus diawali https://drive.google.com/ atau https://docs.google.com/.'); ok = false;
+            } else clearFieldError(`file-${s.id}`);
+          }
+        });
+        if (!state.hardcopy) { setFieldError('hardcopy', 'Pilih status penyerahan hard copy.'); ok = false; } else clearFieldError('hardcopy');
+        if (!ok) scrollToError('panel-3');
+        return ok;
+      }
+
+      /* ================= STEP 4: REVIEW ================= */
+      function renderReview() {
+        const isDis = state.jenis === 'Disertasi';
+        const roles = isDis ? ROLES_DISERTASI : ROLES_TESIS;
+        const store = isDis ? state.disertasi : state.tesis;
+
+        document.getElementById('reviewContainer').innerHTML = `
+          <div class="review-section">
+            <div class="review-head"><h3>1. Data Mahasiswa</h3><button type="button" class="btn-sm-outline" data-jump="1">Ubah</button></div>
+            <div class="review-body">
+              <div class="kv-grid">
+                <div class="kv-label">Email UNNES</div><div class="kv-val">${escapeHtml(state.email)}</div>
+                <div class="kv-label">Nama Lengkap</div><div class="kv-val">${escapeHtml(state.nama)}</div>
+                <div class="kv-label">NIM</div><div class="kv-val">${escapeHtml(state.nim)}</div>
+                <div class="kv-label">WhatsApp</div><div class="kv-val">${escapeHtml(state.wa)}</div>
+                <div class="kv-label">Program Studi</div><div class="kv-val">${escapeHtml(getProdiValue())}</div>
+                <div class="kv-label">Jenis Karya Tulis</div><div class="kv-val">${escapeHtml(state.jenis)}</div>
+                <div class="kv-label">Judul</div><div class="kv-val">${escapeHtml(state.judul)}</div>
+              </div>
+            </div>
+          </div>
+          <div class="review-section">
+            <div class="review-head"><h3>2. Halaman Pengesahan — ${escapeHtml(state.jenis)}</h3><button type="button" class="btn-sm-outline" data-jump="2">Ubah</button></div>
+            <div class="review-body">
+              <ul class="review-list">${roles.map((r, i) => `<li><span>${i + 1}. ${escapeHtml(r)}</span><strong>${escapeHtml(store[r] || '-')}</strong></li>`).join('')}</ul>
+            </div>
+          </div>
+          <div class="review-section">
+            <div class="review-head"><h3>3. Berkas &amp; Hard Copy</h3><button type="button" class="btn-sm-outline" data-jump="3">Ubah</button></div>
+            <div class="review-body">
+              <div class="kv-grid">
+                ${FILE_SPECS.map((s) => {
+                  const m = state.fileModes[s.id] || 'upload';
+                  const info = m === 'upload'
+                    ? (uploadedFiles[s.id] ? `Unggah PDF: ${escapeHtml(uploadedFiles[s.id].name)} (${formatMB(uploadedFiles[s.id].size)})` : 'Tidak diunggah')
+                    : (state.driveLinks[s.id] ? `Link Drive: ${escapeHtml(state.driveLinks[s.id])}` : 'Tidak diisi');
+                  return `<div class="kv-label">${escapeHtml(s.title)}</div><div class="kv-val">${info}</div>`;
+                }).join('')}
+                <div class="kv-label">Hard Copy</div><div class="kv-val">${escapeHtml(state.hardcopy)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+        document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => goToStep(Number(b.dataset.jump))));
+      }
+
+      /* ================= NAVIGATION ================= */
+      function goToStep(n) {
+        state.currentStep = n;
+        if (n > state.maxStepReached) state.maxStepReached = n;
+        saveState();
+        if (n === 2) renderPengesahan();
+        if (n === 3) { updateFilenameHint(); renderUploadList(); }
+        if (n === 4) renderReview();
+
+        document.querySelectorAll('.step-panel').forEach((p) => p.classList.remove('active'));
+        document.getElementById(`panel-${n}`).classList.add('active');
+        document.querySelectorAll('.step-tab').forEach((t) => {
+          const tn = Number(t.dataset.step);
+          t.classList.toggle('active', tn === n);
+          t.classList.toggle('completed', tn < n || (tn <= state.maxStepReached && tn !== n));
+          t.disabled = tn > state.maxStepReached;
+        });
+        document.getElementById('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      /* ================= INPUT LISTENERS ================= */
+      ['email', 'nama', 'wa', 'nim'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          state[id] = e.target.value;
+          if (id === 'nim' || id === 'nama') updateFilenameHint();
+          clearFieldError(id);
+          saveState();
+        });
+      });
+
+      prodiSel.addEventListener('change', () => {
+        state.prodiSelect = prodiSel.value;
+        document.getElementById('prodiManual').style.display = state.prodiSelect === '__OTHER__' ? 'block' : 'none';
+        if (/^S3\b/i.test(state.prodiSelect)) { state.jenis = 'Disertasi'; document.querySelector('input[value="Disertasi"]').checked = true; syncJenisCards(); clearFieldError('jenis'); }
+        else if (/^S2\b/i.test(state.prodiSelect)) { state.jenis = 'Tesis'; document.querySelector('input[value="Tesis"]').checked = true; syncJenisCards(); clearFieldError('jenis'); }
+        clearFieldError('prodi');
+        saveState();
+      });
+
+      document.getElementById('prodiManual').addEventListener('input', (e) => {
+        state.prodiManual = e.target.value;
+        clearFieldError('prodi');
+        saveState();
+      });
+
+      judulEl.addEventListener('input', () => {
+        state.judul = judulEl.value;
+        autoGrow(judulEl);
+        clearFieldError('judul');
+        saveState();
+      });
+
+      document.querySelectorAll('input[name="jenis"]').forEach((r) => {
+        r.addEventListener('change', () => { state.jenis = r.value; syncJenisCards(); clearFieldError('jenis'); saveState(); });
+      });
+
+      document.querySelectorAll('input[name="hardcopy"]').forEach((r) => {
+        r.addEventListener('change', () => {
+          state.hardcopy = r.value;
+          document.querySelectorAll('.hc-card').forEach((c) => c.classList.remove('selected'));
+          r.closest('.hc-card').classList.add('selected');
+          clearFieldError('hardcopy');
+          saveState();
+        });
+      });
+
+      ['chk1', 'chk2'].forEach((id, i) => {
+        document.getElementById(id).addEventListener('change', (e) => {
+          state[id] = e.target.checked;
+          document.getElementById(`chk-wrap-${i + 1}`).classList.toggle('checked', e.target.checked);
+          if (state.chk1 && state.chk2) clearFieldError('pernyataan');
+          saveState();
+        });
+      });
+
+      document.querySelectorAll('.step-tab').forEach((t) => t.addEventListener('click', () => {
+        const n = Number(t.dataset.step);
+        if (n <= state.maxStepReached) goToStep(n);
+      }));
+      document.querySelectorAll('[data-next]').forEach((b) => b.addEventListener('click', () => {
+        const n = Number(b.dataset.next);
+        if (n === 2 && !validateStep1()) return;
+        if (n === 3 && !validateStep2()) return;
+        if (n === 4 && !validateStep3()) return;
+        goToStep(n);
+      }));
+      document.querySelectorAll('[data-prev]').forEach((b) => b.addEventListener('click', () => goToStep(Number(b.dataset.prev))));
+
+      /* ================= BACKEND HELPERS ================= */
+      function readFileBase64(file) {
+        return new Promise((resolve, reject) => {
+          const fr = new FileReader();
+          fr.onload = () => resolve(String(fr.result || '').replace(/^data:[^;]+;base64,/, ''));
+          fr.onerror = () => reject(new Error('Gagal membaca file ' + file.name));
+          fr.readAsDataURL(file);
+        });
+      }
+
+      async function postToGas(payload) {
+        const res = await fetch(CONFIG.WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error((data && data.error) || 'Permintaan gagal diproses server.');
+        return data;
+      }
+
+      function setProg(pct, text, errText) {
+        document.getElementById('progFill').style.width = pct + '%';
+        document.getElementById('progStatus').textContent = text;
+        const errBox = document.getElementById('progErr');
+        const acts = document.getElementById('progActions');
+        if (errText) {
+          errBox.textContent = errText;
+          errBox.classList.add('show');
+          acts.style.display = 'flex';
+        } else {
+          errBox.classList.remove('show');
+          acts.style.display = 'none';
+        }
+      }
+
+      document.getElementById('btnCloseProg').addEventListener('click', () => {
+        document.getElementById('progModal').classList.remove('open');
+        isSubmitting = false;
+        document.getElementById('btnSubmit').disabled = false;
+      });
+
+      /* ================= SUBMIT FLOW ================= */
+      document.getElementById('bpForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (isSubmitting) return;
+        if (!validateStep1()) return goToStep(1);
+        if (!validateStep2()) return goToStep(2);
+        if (!validateStep3()) return goToStep(3);
+        if (!state.chk1 || !state.chk2) {
+          setFieldError('pernyataan', 'Anda wajib mencentang kedua pernyataan.');
+          scrollToError('panel-4');
+          return;
+        }
+
+        isSubmitting = true;
+        document.getElementById('btnSubmit').disabled = true;
+        document.getElementById('progModal').classList.add('open');
+
+        const isDis = state.jenis === 'Disertasi';
+        const initPayload = {
+          action: 'init',
+          idToken,
+          email: state.email.trim(),
+          nama: state.nama.trim(),
+          wa: state.wa.trim(),
+          nim: state.nim.trim(),
+          prodi: getProdiValue(),
+          judul: state.judul.trim(),
+          jenis: state.jenis,
+          pengesahan: isDis ? { ...state.disertasi } : { ...state.tesis },
+          hardcopy: state.hardcopy,
+          pernyataan: [
+            'Saya tidak memiliki tanggungan pinjaman koleksi atau denda',
+            'Saya telah mengisi formulir ini dengan data yang benar dan dapat dipertanggungjawabkan'
+          ]
+        };
+
+        const uploadQueue = FILE_SPECS.filter((s) => (state.fileModes[s.id] || 'upload') === 'upload' && !!uploadedFiles[s.id]);
+        const driveLinksPayload = FILE_SPECS.reduce((acc, s) => {
+          acc[s.id] = state.fileModes[s.id] === 'link' ? (state.driveLinks[s.id] || '').trim() : '';
+          return acc;
+        }, {});
+
+        try {
+          let regId = '';
+          let folderUrl = '';
+
+          if (!IS_LIVE) {
+            setProg(25, 'Simulasi: mengirim data pendaftaran...');
+            await new Promise((r) => setTimeout(r, 450));
+            for (let i = 0; i < uploadQueue.length; i++) {
+              setProg(25 + Math.round(((i + 1) / (uploadQueue.length + 1)) * 60), `Simulasi mengunggah ${i + 1}/${uploadQueue.length}: ${uploadQueue[i].title}...`);
+              await new Promise((r) => setTimeout(r, 350));
+            }
+            setProg(95, 'Simulasi: menyelesaikan pendaftaran...');
+            await new Promise((r) => setTimeout(r, 350));
+            regId = 'BP-2027-SIM-' + String(Math.floor(1000 + Math.random() * 9000));
+            const simJson = { init: initPayload, uploadSlots: uploadQueue.map((s) => s.id), finalize: { action: 'finalize', driveLinks: driveLinksPayload } };
+            document.getElementById('jsonOutput').textContent = JSON.stringify(simJson, null, 2);
+            document.getElementById('recSimBadge').style.display = 'inline-block';
+            document.getElementById('recSimNote').style.display = 'block';
+            document.getElementById('btnToggleJson').style.display = 'inline-flex';
+          } else {
+            setProg(15, 'Mengirim data pendaftaran...');
+            const initRes = await postToGas(initPayload);
+            const token = initRes.token;
+            regId = initRes.regId || token;
+
+            for (let i = 0; i < uploadQueue.length; i++) {
+              const s = uploadQueue[i];
+              const file = uploadedFiles[s.id];
+              setProg(15 + Math.round(((i + 1) / (uploadQueue.length + 1)) * 70), `Mengunggah ${i + 1}/${uploadQueue.length}: ${s.title}...`);
+              const base64 = await readFileBase64(file);
+              await postToGas({ action: 'uploadFile', token, slot: s.id, filename: file.name, base64 });
+            }
+
+            setProg(92, 'Menyelesaikan pendaftaran...');
+            const finRes = await postToGas({ action: 'finalize', token, driveLinks: driveLinksPayload });
+            if (finRes.regId) regId = finRes.regId;
+            if (finRes.folderUrl) folderUrl = finRes.folderUrl;
+            document.getElementById('recSimBadge').style.display = 'none';
+            document.getElementById('recSimNote').style.display = 'none';
+            document.getElementById('btnToggleJson').style.display = 'none';
+          }
+
+          setProg(100, 'Selesai!');
+          document.getElementById('progModal').classList.remove('open');
+          localStorage.removeItem(STORAGE_KEY);
+
+          const waktu = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Jakarta' }).format(new Date()) + ' WIB';
+          document.getElementById('recRefId').textContent = regId;
+          document.getElementById('recDetails').innerHTML = `
+            <div class="kv-label">Waktu Daftar</div><div class="kv-val">${escapeHtml(waktu)}</div>
+            <div class="kv-label">Nama Lengkap</div><div class="kv-val">${escapeHtml(initPayload.nama)}</div>
+            <div class="kv-label">NIM</div><div class="kv-val">${escapeHtml(initPayload.nim)}</div>
+            <div class="kv-label">Email</div><div class="kv-val">${escapeHtml(initPayload.email)}</div>
+            <div class="kv-label">Program Studi</div><div class="kv-val">${escapeHtml(initPayload.prodi)}</div>
+            <div class="kv-label">Judul</div><div class="kv-val">${escapeHtml(initPayload.judul)}</div>
+            <div class="kv-label">Hard Copy</div><div class="kv-val">${escapeHtml(initPayload.hardcopy)}</div>
+            ${folderUrl ? `<div class="kv-label">Folder Drive</div><div class="kv-val"><a href="${escapeHtml(folderUrl)}" target="_blank" rel="noopener">Buka Folder Berkas</a></div>` : ''}
+            ${FILE_SPECS.map((s) => {
+              const m = state.fileModes[s.id] || 'upload';
+              const st = m === 'upload' ? (uploadedFiles[s.id] ? 'Terunggah (PDF)' : 'Tidak diunggah') : (state.driveLinks[s.id] ? 'Tautan Google Drive' : 'Tidak diisi');
+              return `<div class="kv-label">${escapeHtml(s.title)}</div><div class="kv-val">${st}</div>`;
+            }).join('')}
+          `;
+
+          document.querySelectorAll('.step-panel').forEach((p) => p.classList.remove('active'));
+          document.getElementById('panel-done').classList.add('active');
+          document.querySelectorAll('.step-tab').forEach((t) => { t.classList.remove('active'); t.classList.add('completed'); });
+          document.getElementById('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          isSubmitting = false;
+          document.getElementById('btnSubmit').disabled = false;
+        } catch (err) {
+          setProg(Number(document.getElementById('progFill').style.width.replace('%', '')) || 20, 'Pengiriman terhenti.', err.message);
+        }
+      });
+
+      /* ================= RECEIPT & RESET ================= */
+      document.getElementById('btnCopyReg').addEventListener('click', () => {
+        copyText(document.getElementById('recRefId').textContent);
+        showToast('Kode registrasi disalin!');
+      });
+      document.getElementById('btnPrint').addEventListener('click', () => window.print());
+      document.getElementById('btnToggleJson').addEventListener('click', () => document.getElementById('jsonDrawer').classList.toggle('open'));
+
+      function resetAll() {
+        localStorage.removeItem(STORAGE_KEY);
+        state = defaultState();
+        Object.keys(uploadedFiles).forEach((k) => { uploadedFiles[k] = null; });
+        document.getElementById('jsonDrawer').classList.remove('open');
+        document.querySelectorAll('.invalid').forEach((el) => el.classList.remove('invalid'));
+        document.querySelectorAll('.error-msg').forEach((el) => { el.textContent = ''; });
+        hydrate();
+        goToStep(1);
+        showToast('Draf formulir telah direset.');
+      }
+
+      const resetModal = document.getElementById('resetModal');
+      document.getElementById('btnResetDraft').addEventListener('click', () => resetModal.classList.add('open'));
+      document.getElementById('btnCancelReset').addEventListener('click', () => resetModal.classList.remove('open'));
+      document.getElementById('btnConfirmReset').addEventListener('click', () => { resetModal.classList.remove('open'); resetAll(); });
+      document.getElementById('btnNewForm').addEventListener('click', resetAll);
+
+      hydrate();
+      goToStep(Math.min(state.currentStep || 1, 4));
+    })();
+  </script>
+</body>
+</html>
